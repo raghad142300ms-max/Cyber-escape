@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الهروب الرقمي: أنقذ النظام</title>
+    <style>
+        :root {
+            --bg-color: #0a0f1d;
+            --card-bg: #111827;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--card-bg);
+            border: 2px solid #1f2937;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #374151;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--accent-green);
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .timer-bar {
+            background-color: #1f2937;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #f59e0b;
+            margin-bottom: 20px;
+            border: 1px solid #374151;
+        }
+
+        .stage {
+            display: none;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        .btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-green {
+            background-color: var(--accent-green);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .option-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent-blue);
+            background-color: #26334d;
+        }
+
+        .email-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: monospace;
+            margin-bottom: 15px;
+            text-align: right;
+            direction: ltr;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.error {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .feedback.success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .pin-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            direction: ltr;
+        }
+
+        .pin-inputs input {
+            width: 50px;
+            height: 60px;
+            font-size: 24px;
+            text-align: center;
+            background: #1f2937;
+            border: 1px solid #374151;
+            color: white;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🔒 الهروب الرقمي: أنقذ النظام</h1>
+        <p style="color: var(--text-muted); margin: 0;">تحدي التوعية بالأمن السيبراني</p>
+    </div>
+
+    <div class="timer-bar" id="timer-container" style="display: none;">
+        <span>⏳ الوقت المتبقي:</span>
+        <span id="timer-display">20:00</span>
+    </div>
+
+    <!-- STAGE 0 -->
+    <div id="stage-0" class="stage active">
+        <h2>⚠️ النظام يتعرض لهجوم سيبراني!</h2>
+        <p>تم اكتشاف هجوم سيبراني يستهدف المنظمة، وتتعرض البيانات الحساسة لخطر التسريب.</p>
+        <p>لديك <strong>20 دقيقة</strong> لاكتشاف التهديدات، وحل تحديات الأمان، وتأمين النظام قبل أن يحصل المهاجم على صلاحيات كاملة.</p>
+        <button class="btn btn-green" onclick="startMission()">بدء المهمة</button>
+    </div>
+
+    <!-- STAGE 1 -->
+    <div id="stage-1" class="stage">
+        <h3>المرحلة 1: هجوم التصيد الاحتيالي (Phishing)</h3>
+        <p>قم بتحليل البريد الإلكتروني المشبوه التالي وحدد جميع علامات التصيد الاحتيالي:</p>
+        <div class="email-box">
+            <div style="text-align: right; direction: rtl;">
+                <strong>من:</strong> security-admin@update-your-bank-acc.com<br>
+                <strong>الموضوع:</strong> عاجل: سيتم إيقاف حسابك فوراً<br><br>
+                عزيزي الموظف،<br>
+                يجب عليك التحقق من بيانات حسابك فوراً وإلا سيتم إلغاء وصولك بشكل نهائي خلال ساعة واحدة.<br>
+                <a href="#" style="color: var(--accent-blue);">اضغط هنا لتأكيد بياناتك الآن</a>
+            </div>
+        </div>
+        <p>ما هي المؤشرات المشبوهة في هذا البريد؟</p>
+        <div class="options-grid">
+            <div class="option-card" onclick="checkStage1(false)">أ) صيغة التهديد والعجلة فقط</div>
+            <div class="option-card" onclick="checkStage1(false)">B) عنوان المرسل الخارجي فقط</div>
+            <div class="option-card" onclick="checkStage1(true)">ج) صياغة الاستعجال، عنوان المرسل الغريب، طلب البيانات الشخصية، والرابط الخارجي</div>
+            <div class="option-card" onclick="checkStage1(false)">د) البريد آمن وسليم ولا توجد به أي مشكلة</div>
+        </div>
+        <div id="feedback-1" class="feedback"></div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div id="stage-2" class="stage">
+        <h3>المرحلة 2: خزنة كلمة المرور</h3>
+        <p>كلمة المرور القوية هي الخط الأول لحماية النظام. أي من كلمات المرور التالية تعتبر الأقوى والأكثر أماناً؟</p>
+        <div class="options-grid">
+            <div class="option-card" onclick="checkStage2(false)">12345678</div>
+            <div class="option-card" onclick="checkStage2(false)">Welcome2026</div>
+            <div class="option-card" onclick="checkStage2(false)">Company@123</div>
+            <div class="option-card" onclick="checkStage2(true)">T7!qP9#Lm2@x</div>
+        </div>
+        <div id="feedback-2" class="feedback"></div>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div id="stage-3" class="stage">
+        <h3>المرحلة 3: الجهاز غير المقفل</h3>
+        <div style="background: #111; padding: 15px; text-align: center; border-radius: 8px; margin-bottom: 15px;">
+            🖥️ <em>ترك أحد الموظفين مكتبه للذهاب لتناول الغداء بينما كان جهازه مفتوحاً ومسجلاً الدخول إلى قواعد بيانات الشركة.</em>
+        </div>
+        <p>ما هو الخطأ الأمني الذي تم ارتكابه؟</p>
+        <div class="options-grid">
+            <div class="option-card" onclick="checkStage3(false)">ترك سطوع الشاشة عالياً جداً</div>
+            <div class="option-card" onclick="checkStage3(true)">ترك الكمبيوتر مفتوحاً ودون مراقبة أثناء المغادرة</div>
+            <div class="option-card" onclick="checkStage3(false)">الذهاب للغداء في وقت غير مناسب</div>
+            <div class="option-card" onclick="checkStage3(false)">ترك أوراق على المكتب</div>
+        </div>
+        <div id="feedback-3" class="feedback"></div>
+    </div>
+
+    <!-- STAGE 4 -->
+    <div id="stage-4" class="stage">
+        <h3>المرحلة 4: فلاش USB مجهول</h3>
+        <div style="background: #111; padding: 15px; text-align: center; border-radius: 8px; margin-bottom: 15px;">
+            💾 <em>وجدت وحدة ذاكرة خارجية (USB) في الممر مكتوباً عليها: <strong>"سري للغاية — رواتب الموظفين"</strong></em>
+        </div>
+        <p>ما هو التصرف الصحيح والسليم سيبرانياً؟</p>
+        <div class="options-grid">
+            <div class="option-card" onclick="checkStage4(false)">أ) توصيلها بجهازك لمعرفة صاحبها</div>
+            <div class="option-card" onclick="checkStage4(false)">ب) إعطاؤها لزميلك لتجربتها</div>
+            <div class="option-card" onclick="checkStage4(true)">ج) الإبلاغ عنها وفحصها لدى فريق تقنية المعلومات / الأمن السيبراني</div>
+            <div class="option-card" onclick="checkStage4(false)">د) فتحها على هاتفك المحمول</div>
+        </div>
+        <div id="feedback-4" class="feedback"></div>
+    </div>
+
+    <!-- STAGE 5 -->
+    <div id="stage-5" class="stage">
+        <h3>المرحلة 5: تسجيل دخول مشبوه</h3>
+        <div style="background: #3b0764; border: 1px solid #a855f7; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            🚨 <strong>تنبيه أمني:</strong> تم رصد محاولة تسجيل دخول مشبوهة إلى حسابك من موقع جغرافي مجهول.
+        </div>
+        <p>ما هو إجرائك الفوري؟</p>
+        <div class="options-grid">
+            <div class="option-card" onclick="checkStage5(false)">أ) تجاهل التنبيه</div>
+            <div class="option-card" onclick="checkStage5(true)">ب) تغيير كلمة المرور فوراً والإبلاغ عن الحادثة لفريق الأمن السيبراني</div>
+            <div class="option-card" onclick="checkStage5(false)">ج) إخبار أحد الزملاء شفاهيةً فقط</div>
+            <div class="option-card" onclick="checkStage5(false)">د) الاستمرار في العمل بشكل طبيعي</div>
+        </div>
+        <div id="feedback-5" class="feedback"></div>
+    </div>
+
+    <!-- STAGE 6 -->
+    <div id="stage-6" class="stage">
+        <h3>المرحلة 6: القفل النهائي</h3>
+        <p>أدخل رمز الأمان المكون من 4 أرقام الذي جمعته خلال المراحل لتأمين النظام وإغلاقه:</p>
+        <div class="pin-inputs">
+            <input type="text" maxlength="1" id="digit1">
+            <input type="text" maxlength="1" id="digit2">
+            <input type="text" maxlength="1" id="digit3">
+            <input type="text" maxlength="1" id="digit4">
+        </div>
+        <button class="btn btn-green" onclick="verifyFinalCode()">فك قفل النظام وتأمينه</button>
+        <div id="feedback-6" class="feedback"></div>
+    </div>
+
+    <!-- VICTORY -->
+    <div id="stage-victory" class="stage" style="text-align: center;">
+        <h1 style="color: var(--accent-green); font-size: 36px;">🎉 تم تأمين النظام بنجاح!</h1>
+        <h2>مبارك لك، يا بطل الدفاع السيبراني!</h2>
+        <p>لقد نجحت في التعرف على جميع التهديدات الألمانية وحماية المنظمة من الهجوم السيبراني.</p>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 1200;
+    let timerInterval = null;
+
+    // Web Audio API Sound Effects Engine
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playCorrectSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.4);
+    }
+
+    function playErrorSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(100, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    function playTickSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function playVictorySound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + idx * 0.1 + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + idx * 0.1);
+            osc.stop(audioCtx.currentTime + idx * 0.1 + 0.3);
+        });
+    }
+
+    function startTimer() {
+        document.getElementById('timer-container').style.display = 'flex';
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('timer-display').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Play ticking beep every second
+            playTickSound();
+        }, 1000);
+    }
+
+    function startMission() { 
+        startTimer(); 
+        nextStage(1); 
+    }
+
+    function showFeedback(stageId, isSuccess, message) {
+        const fb = document.getElementById('feedback-' + stageId);
+        fb.style.display = 'block';
+        fb.className = 'feedback ' + (isSuccess ? 'success' : 'error');
+        fb.innerHTML = message;
+        if (isSuccess) {
+            playCorrectSound();
+        } else {
+            playErrorSound();
+        }
+    }
+
+    function nextStage(stageNum) {
+        let stages = document.querySelectorAll('.stage');
+        for (let i = 0; i < stages.length; i++) {
+            stages[i].classList.remove('active');
+        }
+        document.getElementById('stage-' + stageNum).classList.add('active');
+    }
+
+    function checkStage1(isCorrect) {
+        if(isCorrect) { 
+            showFeedback(1, true, 'إجابة صحيحة! لقد اكتشفت مؤشرات التصيد الاحتيالي.<br><strong>الرقم الأول من الرمز: 4</strong><br><button class="btn" onclick="nextStage(2)">التالي</button>'); 
+        } else { 
+            showFeedback(1, false, 'إجابة خاطئة. حاول مرة أخرى!'); 
+        }
+    }
+
+    function checkStage2(isCorrect) {
+        if(isCorrect) { 
+            showFeedback(2, true, 'إجابة صحيحة! كلمات المرور المعقدة والطويلة هي الأكثر أماناً.<br><strong>الرقم الثاني من الرمز: 7</strong><br><button class="btn" onclick="nextStage(3)">التالي</button>'); 
+        } else { 
+            showFeedback(2, false, 'إجابة خاطئة. حاول مرة أخرى!'); 
+        }
+    }
+
+    function checkStage3(isCorrect) {
+        if(isCorrect) { 
+            showFeedback(3, true, 'إجابة صحيحة! يجب دائماً قفل الشاشة (Win+L / Cmd+Ctrl+Q) عند مغادرة المكتب.<br><strong>الرقم الثالث من الرمز: 2</strong><br><button class="btn" onclick="nextStage(4)">التالي</button>'); 
+        } else { 
+            showFeedback(3, false, 'إجابة خاطئة. حاول مرة أخرى!'); 
+        }
+    }
+
+    function checkStage4(isCorrect) {
+        if(isCorrect) { 
+            showFeedback(4, true, 'إجابة صحيحة! لا تقم أبداً بتوصيل وحدات ذاكرة مجهولة بجهازك.<br><strong>الرقم الرابع من الرمز: 9</strong><br><button class="btn" onclick="nextStage(5)">التالي</button>'); 
+        } else { 
+            showFeedback(5, false, 'إجابة خاطئة. حاول مرة أخرى!'); 
+        }
+    }
+
+    function checkStage5(isCorrect) {
+        if(isCorrect) { 
+            showFeedback(5, true, 'إجابة صحيحة! الإبلاغ الفوري وتغيير كلمة المرور يمنعان استغلال الحساب.<br><button class="btn" onclick="nextStage(6)">الانتقال لقفل النظام النهائي</button>'); 
+        } else { 
+            showFeedback(5, false, 'إجابة خاطئة. حاول مرة أخرى!'); 
+        }
+    }
+
+    function verifyFinalCode() {
+        const code = document.getElementById('digit1').value + document.getElementById('digit2').value + document.getElementById('digit3').value + document.getElementById('digit4').value;
+        if (code === "4729") {
+            clearInterval(timerInterval);
+            document.getElementById('timer-container').style.display = 'none';
+            playVictorySound();
+            nextStage('victory');
+        } else {
+            showFeedback(6, false, 'الرمز السري غير صحيح. حاول مرة أخرى!');
+        }
+    }
+</script>
+</body>
+</html>
